@@ -194,7 +194,7 @@ function render(ports, total, skip, httpCount, time) {
       <td><a class="port-link" href="${link}" target="_blank" rel="noopener">${p.port}</a></td>
       <td>${p.ip}</td>
       <td><span class="tag tag-ok">${p.http_ver}</span></td>
-      <td class="cmdline" title="${escAttr(p.cmdline)}">${escHtml(p.cmdline)}</td>
+      <td class="cmdline" title="${escAttr(p.cmdline)}${p.image ? ' (' + p.image + ')' : ''}">${escHtml(p.cmdline)}${p.image ? ' (<span style="color:#ef4444">' + escHtml(p.image) + '</span>)' : ''}</td>
     </tr>`;
   }).join('');
 }
